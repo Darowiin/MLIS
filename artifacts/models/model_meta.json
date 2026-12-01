@@ -1,0 +1,25 @@
+{
+  "variant": 2,
+  "method": "iqr",
+  "created_at": "2026-11-25T16:13:39+00:00",
+  "features": [
+    "dur",
+    "sbytes",
+    "dbytes",
+    "ct_srv_src"
+  ],
+  "preprocessing": {
+    "missing": "median",
+    "transform": "none",
+    "scaling": "none",
+    "fit_on": "train"
+  },
+  "params": {
+    "multiplier": 3.0,
+    "aggregation": "max",
+    "zero_iqr": "drop"
+  },
+  "threshold": 3.0,
+  "trained_rows": 175341,
+  "dropped_features": []
+}

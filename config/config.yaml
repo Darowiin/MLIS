@@ -1,9 +1,5 @@
-# Стартовая конфигурация. Часть значений намеренно выбрана для «простейшего случая»
-# и должна быть пересмотрена студентом. Вариант задаёт метод; параметры метода,
-# препроцессинг и (при необходимости) набор признаков вы выбираете и обосновываете
-# самостоятельно в planning session. См. config/variants.yaml.
-
-variant: 0
+# Номер в списке 27 соответствует варианту 2.
+variant: 2
 
 data:
   train_path: data/UNSW_NB15_training-set.csv
@@ -17,31 +13,23 @@ data:
   exclude_columns: [id, split, label, attack_cat, payload_preview]
 
 features:
-  # Пустой список = все числовые колонки, кроме exclude_columns.
-  include: []
+  include: [dur, sbytes, dbytes, ct_srv_src]
 
 method:
-  name: zscore          # zscore | iqr | knn | lof | ocsvm
+  name: iqr
   params:
-    # Пример параметров для zscore. Замените/дополните под выбранный метод и свои значения.
-    k: 3.0
-    aggregation: max_abs_z   # max_abs_z | count | euclidean
-    ddof: 0
-    min_features: 1
-    zero_variance: epsilon   # drop | zero | epsilon
+    multiplier: 3.0
+    aggregation: max
+    zero_iqr: drop
 
 preprocessing:
-  missing: zero            # median | zero
-  transform: none          # none | signed_log1p
-  scaling: none            # none | standard | robust
-  fit_on: all              # по заданию допустимо только train
+  missing: median
+  transform: none
+  scaling: none
+  fit_on: train
 
 paths:
   models_dir: artifacts/models
   plots_dir: artifacts/plots
   reports_dir: artifacts/reports
   artifacts_dir: artifacts
-
-logging:
-  level: INFO
-  file_enabled: false
